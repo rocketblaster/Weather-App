@@ -1,15 +1,18 @@
-function clock() {
-    const today = new Date();
-    let hours = today.getHours();
-    let minutes = today.getMinutes();
-    let seconds = today.getSeconds();
-    minutes = checkTime(minutes);
-    seconds = checkTime(seconds);
-    document.getElementById("time-now").innerHTML = today.toDateString() + " " + hours + ":" + minutes + ":" + seconds;
-    setTimeout(clock, 1000);
-}
+// Define variables for API and url to fetch.
+const api = {
+    key: '4ce1f2651f50118d878d0d6ad21389d8',
+    base: 'https://api.openweathermap.org/data/2.5/weather'
+};
 
-function checkTime(i) {
-    if (i < 10) {i = "0" + 1};
-    return i;
-}
+const input = document.getElementById('temperature')
+
+input.addEventListener('keypress', (event) => {
+    if (event.key == 13) {
+        getWeather(input.value);
+
+        const date = moment();
+        document.getElementById('time-now').innerHTML = date.format('Mo MMM YYYY dddd, h:mm:ss');
+
+        document.querySelector('.weather').style.display = 'block';
+    }
+})
