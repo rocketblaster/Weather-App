@@ -4,28 +4,26 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Live Weather</title>
-    <link rel="stylesheet" href="style.css">
-    <script src="index.js" defer></script>
+    <link rel="stylesheet" href="style.css" type="text/css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.0/moment.min.js"></script>
 </head>
-<body onload="clock()">
+<body>
     <div class="container">
         <div class="content">
             <h1>cozy weather app</h1>
-            <input id="input" class="input" placeholder="search city name"></input>
-            <button id="fetchWeather">Fetch weather</button>
-            <div class="weather">
-                <p>Current time</p>
-                <div id="time-now"></div>
-                <h3 id="city-name">City Name</h3>
-                <p id="temperature">Temperature</p>
-                <h3>What's the weather?</h3>
-                <p id="description">Rain</p>
-                <h3>how should I dress?</h3>
-                <p>a raincoat or umbrella</p>
-                <h3>when's sunrise or sunset?</h3>
-            </div>
+            <input id="input" class="input" placeholder="Search city name" />
+         </div>
+        <div class="weather">
+            <div id="date">Date</div>
+            <h3 id="city">City</h3>
+            <p class="temparature" id="temperature">Temperature</p>
+            <h3>What's the weather?</h3>
+            <p id="description">Sunny</p>
+            <h3>What shoud I wear?</h3>
+            <p>a raincoat or umbrella</p>
+            <h3>when's sunrise or sunset?</h3>
         </div>
     </div>
+    <script src="index.js"></script>
 </body>
 </html>

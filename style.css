@@ -30,6 +30,15 @@ h1 {
     margin-right: auto;
 }
 
-.main-weather {
+.weather {
     display: none;
+    line-height: 2.2rem;
+    height: 50vh;
+    text-align: center;
+    color: #0f373f;
+}
+
+.temperature {
+  margin: 25px;
+  font-size: 40pt;
 }
