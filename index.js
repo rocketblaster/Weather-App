@@ -17,12 +17,25 @@ input.addEventListener('keydown', (event) => {
     }
 });
 
-function getWeather(city) {
-  fetch(`${api.base}?q=${city}&appid=${api.key}&units=metric`)
-    .then((details) => {
-      return details.json();
-    })
-    .then(showWeather);
+async function getWeather(city) {
+    const errorMessage = document.getElementById('error-message');
+    try {
+        const response = await fetch(`${api.base}?q=${city}&appid=${api.key}&units=metric`);
+        if (!response.ok) {
+            throw new Error(`${response.statusText} ${response.status}`);
+    }
+    const result = await response.json(); 
+    errorMessage.textContent = "";
+    document.querySelector('.weather').style.display = 'block';
+
+    showWeather(result);
+    console.log(result);
+} catch (error) {
+    console.error(error.message);
+
+    errorMessage.textContent = error.message;
+    document.querySelector('.weather').style.display = 'none';
+}
 }
 
 function showWeather(details) {
