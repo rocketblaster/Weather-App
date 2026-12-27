@@ -41,12 +41,41 @@ async function getWeather(city) {
 function showWeather(details) {
     console.log(details);
 
+    details.celsius = Math.round(details.main.temp);
+    details.fahrenheit = Math.round((details.main.temp) * 9 / 5 + 32);
+
+    details.feelsC = Math.round(details.main.feels_like);
+    details.feelsF = Math.round((details.main.feels_like) * 9 / 5 + 32);
+
+    // Toggle unit conversions
+
+    let isCelsius = true;
+    let temperature = document.getElementById('temperature');
+    let feelsLike = document.getElementById('feelsLike');
+
+    function switchUnit() {
+        isCelsius = !isCelsius;
+
+        if (isCelsius) {
+            temperature.innerHTML = `${details.celsius}°C`;
+            feelsLike.innerHTML = `Feels like ${details.feelsC}°C`;
+            changeUnitBtn.innerHTML = `Switch to °F`;
+        } else {
+            temperature.innerHTML = `${details.fahrenheit}°F`
+            feelsLike.innerHTML = `Feels like ${details.feelsF}°F`;
+            changeUnitBtn.innerHTML = `Switch to °C`;
+        }
+    } 
+
+    let changeUnitBtn = document.getElementById('changeUnitBtn')
+    changeUnitBtn.innerHTML = 'Switch to °F';
+    changeUnitBtn.onclick = switchUnit;
+
     let city = document.getElementById('city');
     city.innerHTML = `${details.name}, ${details.sys.country}`;
 
-    const temp = Math.round(details.main.temp);
-    let temperature = document.getElementById('temperature');
-    temperature.innerHTML = `${temp}°C`; //Rounding
+    // Inject temperature into HTML
+    temperature.innerHTML = `${details.celsius}°C`; //Rounding
 
     let weatherType = document.getElementById('main');
     weatherType.innerHTML = `${details.weather[0].main}`
@@ -57,9 +86,9 @@ function showWeather(details) {
     let locationIcon = document.querySelector('.weather-icon');
     const {icon} = details.weather[0];
     locationIcon.innerHTML = `<img src="https://openweathermap.org/img/wn/${icon}@2x.png" alt=${details.weather[0].description}>`;
-    
-    let feelsLike = document.getElementById('feelsLike');
-    feelsLike.innerHTML = `It feels like ${Math.round(details.main.feels_like)}°C`;
+
+    // Inject feels_like from variable response into HTML
+    feelsLike.innerHTML = `Feels like ${details.feelsC}°C`;
 
     // Convert the timestmap in the JSON
     
@@ -79,15 +108,15 @@ function showWeather(details) {
     let outfit = document.getElementById('outfit');
     let outfitRec = "";
 
-    if (temp <= 5) {
+    if (details.feelsC <= 5) {
         outfitRec = "It's super cold, wear a warm jacket!";
-    } else if (temp <= 10)  {
+    } else if (details.feelsC <= 10)  {
         outfitRec = "It's chilly, wear a jacket";
-    } else if (temp <= 15) {
+    } else if (details.feelsC <= 15) {
         outfitRec = "It's nice, wear a light jacket and t-shirt";
-    } else if (temp <= 20) {
+    } else if (details.feelsC <= 20) {
         outfitRec = "It's pleasant, wear a t-shirt and pants";
-    } else if (temp <= 25) {
+    } else if (details.feelsC <= 25) {
         outfitRec = "It's getting hot, wear a light t-shiirt";
     } else {  
         outfitRec = "It's getting hot, wear something light";
