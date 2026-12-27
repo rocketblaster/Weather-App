@@ -44,21 +44,27 @@ function showWeather(details) {
     let city = document.getElementById('city');
     city.innerHTML = `${details.name}, ${details.sys.country}`;
 
-    let temperatureC = document.getElementById('temperature');
-    temperatureC.innerHTML = `${Math.round(details.main.temp)}°C`; //Rounding
+    const temp = Math.round(details.main.temp);
+    let temperature = document.getElementById('temperature');
+    temperature.innerHTML = `${temp}°C`; //Rounding
 
     let weatherType = document.getElementById('main');
     weatherType.innerHTML = `${details.weather[0].main}`
 
     let description = document.getElementById('description');
-    description.innerHTML = `Currently ${details.weather[0].description}`
+    description.innerHTML = `Currently ${details.weather[0].description}`;
 
     let locationIcon = document.querySelector('.weather-icon');
     const {icon} = details.weather[0];
     locationIcon.innerHTML = `<img src="https://openweathermap.org/img/wn/${icon}@2x.png" alt=${details.weather[0].description}>`;
     
+    let feelsLike = document.getElementById('feelsLike');
+    feelsLike.innerHTML = `It feels like ${Math.round(details.main.feels_like)}°C`;
+
+    // Convert the timestmap in the JSON
+    
     function formatTime(unixTimestamp) {
-        return new Date(unixTimestamp * 1000).toLocaleTimeString([])
+        return new Date(unixTimestamp * 1000).toLocaleTimeString([]);
     }
 
     // Callling the details into formatTime function
@@ -68,4 +74,24 @@ function showWeather(details) {
 
     let sunset = document.getElementById('sunset');
     sunset.innerHTML = "Sunset: " + formatTime(details.sys.sunset);
+
+    // What to wear conditions? in celsius
+    let outfit = document.getElementById('outfit');
+    let outfitRec = "";
+
+    if (temp <= 5) {
+        outfitRec = "It's super cold, wear a warm jacket!";
+    } else if (temp <= 10)  {
+        outfitRec = "It's chilly, wear a jacket";
+    } else if (temp <= 15) {
+        outfitRec = "It's nice, wear a light jacket and t-shirt";
+    } else if (temp <= 20) {
+        outfitRec = "It's pleasant, wear a t-shirt and pants";
+    } else if (temp <= 25) {
+        outfitRec = "It's getting hot, wear a light t-shiirt";
+    } else {  
+        outfitRec = "It's getting hot, wear something light";
+    }
+
+    outfit.innerHTML = outfitRec;
 }
