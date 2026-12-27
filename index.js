@@ -1,6 +1,6 @@
 // Define variables for API and url to fetch.
 const api = {
-    key: '',
+    key: '4ce1f2651f50118d878d0d6ad21389d8',
     base: 'https://api.openweathermap.org/data/2.5/weather'
 };
 
@@ -49,4 +49,16 @@ function showWeather(details) {
 
     let weatherType = document.getElementById('description');
     weatherType.innerHTML = `${details.weather[0].main}`
+
+    function formatTime(unixTimestamp) {
+        return new Date(unixTimestamp * 1000).toLocaleTimeString([])
+    }
+
+    // Callling the details into formatTime function
+
+    let sunrise = document.getElementById('sunrise');
+    sunrise.innerHTML = "Sunrise: " + formatTime(details.sys.sunrise);
+
+    let sunset = document.getElementById('sunset');
+    sunset.innerHTML = "Sunset: " + formatTime(details.sys.sunset);
 }
