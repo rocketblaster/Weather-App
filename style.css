@@ -8,7 +8,7 @@ body {
 
 .container {
   background-color: #fff;
-  padding: 0 4.5em 7em;
+  padding: 0 2em 7em;
   margin: 1em auto 2em auto;
   -webkit-filter: drop-shadow(0 1em 1em rgba(0, 0, 0, 0.1));
   filter: drop-shadow(0 1em 1em rgba(0, 0, 0, 0.1));
@@ -33,7 +33,7 @@ h1 {
 .weather {
     display: none;
     line-height: 2.2rem;
-    height: 60vh;
+    height: 70vh;
     text-align: center;
     color: #0f373f;
 }

@@ -1,6 +1,6 @@
 // Define variables for API and url to fetch.
 const api = {
-    key: '4ce1f2651f50118d878d0d6ad21389d8',
+    key: '',
     base: 'https://api.openweathermap.org/data/2.5/weather'
 };
 
@@ -47,9 +47,16 @@ function showWeather(details) {
     let temperatureC = document.getElementById('temperature');
     temperatureC.innerHTML = `${Math.round(details.main.temp)}°C`; //Rounding
 
-    let weatherType = document.getElementById('description');
+    let weatherType = document.getElementById('main');
     weatherType.innerHTML = `${details.weather[0].main}`
 
+    let description = document.getElementById('description');
+    description.innerHTML = `Currently ${details.weather[0].description}`
+
+    let locationIcon = document.querySelector('.weather-icon');
+    const {icon} = details.weather[0];
+    locationIcon.innerHTML = `<img src="https://openweathermap.org/img/wn/${icon}@2x.png" alt=${details.weather[0].description}>`;
+    
     function formatTime(unixTimestamp) {
         return new Date(unixTimestamp * 1000).toLocaleTimeString([])
     }
