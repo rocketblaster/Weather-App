@@ -1,6 +1,6 @@
 // Define variables for API and url to fetch.
 const api = {
-    key: '',
+    key: '4ce1f2651f50118d878d0d6ad21389d8',
     base: 'https://api.openweathermap.org/data/2.5/weather'
 };
 
@@ -11,7 +11,7 @@ input.addEventListener('keydown', (event) => {
         getWeather(input.value);
 
         const date = moment();
-         document.getElementById('date').innerHTML = date.format('Do MMM YYYY dddd, h:mm:ss A');
+         document.getElementById('date').textContent = date.format('Do MMM YYYY dddd, h:mm:ss A');
 
         document.querySelector('.weather').style.display = 'block';
     }
@@ -50,45 +50,46 @@ function showWeather(details) {
     // Toggle unit conversions
 
     let isCelsius = true;
-    let temperature = document.getElementById('temperature');
-    let feelsLike = document.getElementById('feelsLike');
+    const temperature = document.getElementById('temperature');
+    const feelsLike = document.getElementById('feelsLike');
 
     function switchUnit() {
         isCelsius = !isCelsius;
 
         if (isCelsius) {
-            temperature.innerHTML = `${details.celsius}°C`;
-            feelsLike.innerHTML = `Feels like ${details.feelsC}°C`;
-            changeUnitBtn.innerHTML = `Switch to °F`;
+            temperature.textContent = `${details.celsius}°C`;
+            feelsLike.textContent = `Feels like ${details.feelsC}°C`;
+            changeUnitBtn.textContent = `Switch to °F`;
         } else {
-            temperature.innerHTML = `${details.fahrenheit}°F`
-            feelsLike.innerHTML = `Feels like ${details.feelsF}°F`;
-            changeUnitBtn.innerHTML = `Switch to °C`;
+            temperature.textContent = `${details.fahrenheit}°F`
+            feelsLike.textContent = `Feels like ${details.feelsF}°F`;
+            changeUnitBtn.textContent = `Switch to °C`;
         }
     } 
 
-    let changeUnitBtn = document.getElementById('changeUnitBtn')
-    changeUnitBtn.innerHTML = 'Switch to °F';
+    const changeUnitBtn = document.getElementById('changeUnitBtn')
+    changeUnitBtn.textContent = 'Switch to °F';
     changeUnitBtn.onclick = switchUnit;
 
-    let city = document.getElementById('city');
-    city.innerHTML = `${details.name}, ${details.sys.country}`;
+    const city = document.getElementById('city');
+    city.textContent = `${details.name}, ${details.sys.country}`;
 
     // Inject temperature into HTML
-    temperature.innerHTML = `${details.celsius}°C`; //Rounding
+    temperature.textContent = `${details.celsius}°C`; //Rounding
 
-    let weatherType = document.getElementById('main');
-    weatherType.innerHTML = `${details.weather[0].main}`
+    const weatherType = document.getElementById('main');
+    weatherType.textContent = `${details.weather[0].main}`
 
-    let description = document.getElementById('description');
-    description.innerHTML = `Currently ${details.weather[0].description}`;
+    const description = document.getElementById('description');
+    description.textContent = `Currently ${details.weather[0].description}`;
 
-    let locationIcon = document.querySelector('.weather-icon');
+    const locationIcon = document.getElementById('icon');
     const {icon} = details.weather[0];
-    locationIcon.innerHTML = `<img src="https://openweathermap.org/img/wn/${icon}@2x.png" alt=${details.weather[0].description}>`;
+    locationIcon.src = `https://openweathermap.org/img/wn/${icon}@2x.png`;
+    locationIcon.alt = details.weather[0].description;
 
     // Inject feels_like from variable response into HTML
-    feelsLike.innerHTML = `Feels like ${details.feelsC}°C`;
+    feelsLike.textContent = `Feels like ${details.feelsC}°C`;
 
     // Convert the timestmap in the JSON
     
@@ -98,14 +99,14 @@ function showWeather(details) {
 
     // Callling the details into formatTime function
 
-    let sunrise = document.getElementById('sunrise');
-    sunrise.innerHTML = "Sunrise: " + formatTime(details.sys.sunrise);
+    const sunrise = document.getElementById('sunrise');
+    sunrise.textContent = "Sunrise: " + formatTime(details.sys.sunrise);
 
-    let sunset = document.getElementById('sunset');
-    sunset.innerHTML = "Sunset: " + formatTime(details.sys.sunset);
+    const sunset = document.getElementById('sunset');
+    sunset.textContent = "Sunset: " + formatTime(details.sys.sunset);
 
     // What to wear conditions? in celsius
-    let outfit = document.getElementById('outfit');
+    const outfit = document.getElementById('outfit');
     let outfitRec = "";
 
     if (details.feelsC <= 5) {
@@ -122,5 +123,5 @@ function showWeather(details) {
         outfitRec = "It's getting hot, wear something light";
     }
 
-    outfit.innerHTML = outfitRec;
+    outfit.textContent = outfitRec;
 }
