@@ -4,17 +4,20 @@ const api = {
     base: 'https://api.openweathermap.org/data/2.5/weather'
 };
 
-const input = document.getElementById('input')
+const input = document.getElementById('input');
 
 input.addEventListener('keydown', (event) => {
     if (event.key === 'Enter') {
         getWeather(input.value);
 
-        const date = moment();
-         document.getElementById('date').textContent = date.format('Do MMM YYYY dddd, h:mm:ss A');
-
         document.querySelector('.weather').style.display = 'block';
     }
+});
+
+const searchCity = document.getElementById('searchCity');
+
+searchCity.addEventListener('click', () => {
+getWeather(input.value);
 });
 
 async function getWeather(city) {
@@ -40,6 +43,9 @@ async function getWeather(city) {
 
 function showWeather(details) {
     console.log(details);
+
+    const date = moment();
+         document.getElementById('date').textContent = date.format('Do MMM YYYY dddd, h:mm:ss A');
 
     details.celsius = Math.round(details.main.temp);
     details.fahrenheit = Math.round((details.main.temp) * 9 / 5 + 32);
