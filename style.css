@@ -30,15 +30,12 @@ h1 {
     outline: none;
     text-align: center;
     font-weight: bold;
-    display: flex;
-    margin-left: auto;
-    margin-right: auto;
 }
 
 .weather {
     display: none;
     line-height: 2.2rem;
-    height: 80vh;
+    min-height: 100vh;
     text-align: center;
     color: #0f373f;
 }
@@ -46,4 +43,18 @@ h1 {
 .temperature {
   margin: 25px;
   font-size: 40pt;
+}
+
+button {
+    background-color: #208065;
+    color: white;
+    border: 1px solid #0f373f;
+    border-radius: 4px;
+}
+
+.form {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
 }
