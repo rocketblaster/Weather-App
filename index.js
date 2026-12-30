@@ -23,7 +23,7 @@ getWeather(input.value);
 async function getWeather(city) {
     const errorMessage = document.getElementById('error-message');
     try {
-        const response = await fetch(`${api.base}?q=${city}&appid=${api.key}&units=metric`);
+        const response = await fetch(`${api.base}?q=${encodeURIComponent(city)}&appid=${api.key}&units=metric`);
         if (!response.ok) {
             throw new Error(`${response.statusText} ${response.status}`);
     }
@@ -82,8 +82,12 @@ function showWeather(details) {
     const changeUnitBtn = document.getElementById('changeUnitBtn')
     changeUnitBtn.onclick = switchUnit;
 
+    // Convert given country code to full name
     const city = document.getElementById('city');
-    city.textContent = `${details.name}, ${details.sys.country}`;
+    const regionName = new Intl.DisplayNames(["en"], { type: "region" })
+    const countryCode = details.sys.country;
+    const countryName = regionName.of(countryCode)
+    city.textContent = `${details.name}, ${countryName}`;
 
     temperature.textContent = `${details.celsius}°C`; //Rounding
     feelsLike.textContent = `Feels like ${details.feelsC}°C`;
