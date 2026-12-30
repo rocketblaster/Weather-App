@@ -53,35 +53,41 @@ function showWeather(details) {
     details.feelsC = Math.round(details.main.feels_like);
     details.feelsF = Math.round((details.main.feels_like) * 9 / 5 + 32);
 
+    details.windSpeedMetric = Math.round(details.wind.speed); // Wind Speed in km/h
+    details.windSpeedImperial = Math.round((details.wind.speed) / 1.609); // in mph
+
     // Toggle unit conversions
 
-    let isCelsius = true;
+    let isMetric = true;
     const temperature = document.getElementById('temperature');
     const feelsLike = document.getElementById('feelsLike');
+    const windSpeed = document.getElementById('windSpeed');
 
     function switchUnit() {
-        isCelsius = !isCelsius;
+        isMetric = !isMetric;
 
-        if (isCelsius) {
+        if (isMetric) {
             temperature.textContent = `${details.celsius}°C`;
             feelsLike.textContent = `Feels like ${details.feelsC}°C`;
-            changeUnitBtn.textContent = `Switch to °F`;
+            windSpeed.textContent = `Wind speed: ${details.windSpeedMetric} km/h`
+            changeUnitBtn.textContent = `Switch to Imperial`;
         } else {
             temperature.textContent = `${details.fahrenheit}°F`
             feelsLike.textContent = `Feels like ${details.feelsF}°F`;
-            changeUnitBtn.textContent = `Switch to °C`;
+            windSpeed.textContent = `Wind speed: ${details.windSpeedImperial} mph`
+            changeUnitBtn.textContent = `Switch to Metric`;
         }
     } 
 
     const changeUnitBtn = document.getElementById('changeUnitBtn')
-    changeUnitBtn.textContent = 'Switch to °F';
     changeUnitBtn.onclick = switchUnit;
 
     const city = document.getElementById('city');
     city.textContent = `${details.name}, ${details.sys.country}`;
 
-    // Inject temperature into HTML
     temperature.textContent = `${details.celsius}°C`; //Rounding
+    feelsLike.textContent = `Feels like ${details.feelsC}°C`;
+    windSpeed.textContent = `Wind Speed: ${details.windSpeedMetric} km/h`;
 
     const weatherType = document.getElementById('main');
     weatherType.textContent = `${details.weather[0].main}`
@@ -94,8 +100,8 @@ function showWeather(details) {
     locationIcon.src = `https://openweathermap.org/img/wn/${icon}@2x.png`;
     locationIcon.alt = details.weather[0].description;
 
-    // Inject feels_like from variable response into HTML
-    feelsLike.textContent = `Feels like ${details.feelsC}°C`;
+    const humidity = document.getElementById('humidity');
+    humidity.textContent = `Humidity ${details.main.humidity}%`
 
     // Convert the timestmap in the JSON
     
@@ -131,3 +137,6 @@ function showWeather(details) {
 
     outfit.textContent = outfitRec;
 }
+
+// Default City
+getWeather("San Francisco");
