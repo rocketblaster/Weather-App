@@ -21,6 +21,7 @@ getWeather(input.value);
 });
 
 async function getWeather(city) {
+    if (!city) return;
     const errorMessage = document.getElementById('error-message');
     try {
         const response = await fetch(`${api.base}?q=${encodeURIComponent(city)}&appid=${api.key}&units=metric`);
