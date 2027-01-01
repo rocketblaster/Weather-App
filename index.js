@@ -107,19 +107,21 @@ function showWeather(details) {
     const humidity = document.getElementById('humidity');
     humidity.textContent = `Humidity ${details.main.humidity}%`
 
+    let timezone = details.timezone;
+
     // Convert the timestmap in the JSON
     
-    function formatTime(unixTimestamp) {
-        return new Date(unixTimestamp * 1000).toLocaleTimeString([]);
+    function formatTime(unixTimestamp, offset) {
+        return moment.utc(unixTimestamp, 'X').utcOffset(offset / 60).format('h:mm A');
     }
 
     // Callling the details into formatTime function
 
     const sunrise = document.getElementById('sunrise');
-    sunrise.textContent = "Sunrise: " + formatTime(details.sys.sunrise);
+    sunrise.textContent = "Sunrise: " + formatTime(details.sys.sunrise, timezone);
 
     const sunset = document.getElementById('sunset');
-    sunset.textContent = "Sunset: " + formatTime(details.sys.sunset);
+    sunset.textContent = "Sunset: " + formatTime(details.sys.sunset, timezone);
 
     // What to wear conditions? in celsius
     const outfit = document.getElementById('outfit');
