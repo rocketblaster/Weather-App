@@ -154,7 +154,7 @@ function showWeather(details) {
     } else if (details.feelsC <= 20) {
         outfitRec = "It's pleasant, wear a t-shirt and pants";
     } else if (details.feelsC <= 25) {
-        outfitRec = "It's getting hot, wear a light t-shiirt";
+        outfitRec = "It's getting hot, wear a light t-shirt";
     } else {  
         outfitRec = "It's getting hot, wear something light";
     }
