@@ -1,7 +1,7 @@
 body {
     background-color: #a4decf;
     line-height: 1.5;
-    font-size: 16px;
+    font-size: 125%;
     display: flex;
     font-family: sans-serif;
 }
@@ -11,7 +11,7 @@ body {
   padding: 0 4.5em 9em;
   margin: 1em auto 2em auto;
   -webkit-filter: drop-shadow(0 1em 1em rgba(0, 0, 0, 0.1));
-  filter: drop-shadow(0 1em 1em rgba(0, 0, 0, 0.1));
+  filter: drop-shadow(0 1em 1em rgba(0, 0, 0, 0.1));    
 }
 
 .content {
@@ -26,10 +26,14 @@ h1 {
 }
 
 .input {
-    border: none;
-    outline: none;
-    text-align: center;
-    font-weight: bold;
+  border: none;
+  outline: none;
+  font-size: 1.4rem;
+  text-align: center;
+  font-weight: bold;
+  display: flex;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .weather {
@@ -48,6 +52,7 @@ h1 {
 button {
     background-color: #208065;
     color: white;
+    font-size: 1em;
     border: 1px solid #0f373f;
     border-radius: 4px;
 }
