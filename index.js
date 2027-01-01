@@ -6,6 +6,10 @@ const api = {
 
 const input = document.getElementById('input');
 
+// local storage by getting our variable
+let isMetric = localStorage.getItem('isMetric') !== 'false';
+let clockInterval;
+
 input.addEventListener('keydown', (event) => {
     if (event.key === 'Enter') {
         getWeather(input.value);
@@ -32,8 +36,10 @@ async function getWeather(city) {
     errorMessage.textContent = "";
     document.querySelector('.weather').style.display = 'block';
 
+    // Set Local Storage with variable 'lastCity' from the result's name in API call
+        localStorage.setItem('lastCity', result.name);
+
     showWeather(result);
-    console.log(result);
 } catch (error) {
     console.error(error.message);
 
@@ -45,8 +51,16 @@ async function getWeather(city) {
 function showWeather(details) {
     console.log(details);
 
-    const date = moment();
-         document.getElementById('date').textContent = date.format('Do MMM YYYY dddd, h:mm:ss A');
+    clearInterval(clockInterval);
+    // Make the clock live
+    function updateClock() {
+        const date = moment();
+         document.getElementById('date').textContent = date.format('MMM Do YYYY dddd, h:mm:ss A');
+    }
+
+    updateClock();
+
+    clockInterval = setInterval(updateClock, 1000);
 
     details.celsius = Math.round(details.main.temp);
     details.fahrenheit = Math.round((details.main.temp) * 9 / 5 + 32);
@@ -54,18 +68,16 @@ function showWeather(details) {
     details.feelsC = Math.round(details.main.feels_like);
     details.feelsF = Math.round((details.main.feels_like) * 9 / 5 + 32);
 
-    details.windSpeedMetric = Math.round(details.wind.speed); // Wind Speed in km/h
-    details.windSpeedImperial = Math.round((details.wind.speed) / 1.609); // in mph
+    details.windSpeedMetric = Math.round(details.wind.speed * 3.6); // Wind Speed in m/s
+    details.windSpeedImperial = Math.round((details.wind.speed) * 2.237); // in mph
 
     // Toggle unit conversions
 
-    let isMetric = true;
     const temperature = document.getElementById('temperature');
     const feelsLike = document.getElementById('feelsLike');
     const windSpeed = document.getElementById('windSpeed');
 
     function switchUnit() {
-        isMetric = !isMetric;
 
         if (isMetric) {
             temperature.textContent = `${details.celsius}°C`;
@@ -80,8 +92,15 @@ function showWeather(details) {
         }
     } 
 
+    // onclick will save your preferences by setItem with isMetric!
     const changeUnitBtn = document.getElementById('changeUnitBtn')
-    changeUnitBtn.onclick = switchUnit;
+    changeUnitBtn.onclick = () => {
+        isMetric = !isMetric;
+        localStorage.setItem('isMetric',  isMetric);
+        switchUnit();
+    };
+
+    switchUnit();
 
     // Convert given country code to full name
     const city = document.getElementById('city');
@@ -90,15 +109,8 @@ function showWeather(details) {
     const countryName = regionName.of(countryCode)
     city.textContent = `${details.name}, ${countryName}`;
 
-    temperature.textContent = `${details.celsius}°C`; //Rounding
-    feelsLike.textContent = `Feels like ${details.feelsC}°C`;
-    windSpeed.textContent = `Wind Speed: ${details.windSpeedMetric} km/h`;
-
-    const weatherType = document.getElementById('main');
-    weatherType.textContent = `${details.weather[0].main}`
-
     const description = document.getElementById('description');
-    description.textContent = `Currently ${details.weather[0].description}`;
+    description.textContent = `${details.weather[0].description}`;
 
     const locationIcon = document.getElementById('icon');
     const {icon} = details.weather[0];
@@ -106,7 +118,7 @@ function showWeather(details) {
     locationIcon.alt = details.weather[0].description;
 
     const humidity = document.getElementById('humidity');
-    humidity.textContent = `Humidity ${details.main.humidity}%`
+    humidity.textContent = `Humidity: ${details.main.humidity}%`
 
     let timezone = details.timezone;
 
@@ -123,6 +135,11 @@ function showWeather(details) {
 
     const sunset = document.getElementById('sunset');
     sunset.textContent = "Sunset: " + formatTime(details.sys.sunset, timezone);
+
+    const clear = document.getElementById('clear')
+    clear.onclick = function () {
+    localStorage.clear();
+    }
 
     // What to wear conditions? in celsius
     const outfit = document.getElementById('outfit');
@@ -145,5 +162,6 @@ function showWeather(details) {
     outfit.textContent = outfitRec;
 }
 
-// Default City
-getWeather("San Francisco");
+// Local storage gets lastCity from fetch weather
+const savedCity = localStorage.getItem('lastCity')
+getWeather(savedCity);

@@ -3,6 +3,7 @@ body {
     line-height: 1.5;
     font-size: 125%;
     display: flex;
+    padding: 0;
     margin: 0;
     flex-direction: column;
     align-items: center;
@@ -11,6 +12,7 @@ body {
 
 .container {
   background-color: #fff;
+  border-radius: 8px;
   padding: 0 4.5em 9em;
   margin: 1em auto 2em auto;
   -webkit-filter: drop-shadow(0 1em 1em rgba(0, 0, 0, 0.1));
@@ -29,7 +31,9 @@ h1 {
 }
 
 .input {
-  border: none;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  width: 100%;
   outline: none;
   font-size: 1.4rem;
   text-align: center;
@@ -65,4 +69,14 @@ button {
     justify-content: center;
     align-items: center;
     width: 100%;
+}
+
+.conditions {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+}
+
+#description {
+    text-transform: capitalize;
 }

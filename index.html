@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Live Weather</title>
     <link rel="stylesheet" href="style.css" type="text/css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.0/moment.min.js"></script>
 </head>
 <body>
@@ -13,29 +14,37 @@
             <h1>cozy weather app</h1>
             <div class="form">
                 <input id="input" class="input" placeholder="Search city name" />
-                <button id="searchCity">Search city</button>
+                <button id="searchCity">Search</button>
             </div>
             <p id="error-message"></p>
          </div>
         <div class="weather">
             <button id="changeUnitBtn">Switch to Imperial</button>
+            <button id="clear">Clear saved</button>
             <div id="date">Date</div>
             <h3 id="city">City</h3>
             <img id="icon" alt=""></img>
             <p class="temperature" id="temperature">Temp</p>
-            <h3>What's the weather?</h3>
+            <h3>Current Conditions</h3>
+
+            <div class="conditions">
             <p id="main"></p>
             <p id="description"></p>
+            </div>
+
+            <div class="conditions">
             <p id="humidity"></p>
             <p id="windSpeed"></p>
+            </div>
+
             <h3>What shoud I wear?</h3>
             <p id="feelsLike"></p>
             <p id="outfit"></p>
             <h3>When's sunrise or sunset? Local Time</h3>
             <p id="sunrise"></p>
             <p id="sunset"></p>
+            <p>Weather data by <a href="https://openweathermap.org/">Openweathermap.com</a></p>
         </div>
-        <p>Weather data by <a href="https://openweathermap.org/">Openweathermap.com</a></p>
     </div>
     <script src="index.js"></script>
 </body>
